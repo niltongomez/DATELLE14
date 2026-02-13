@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Mensaje en Botella Digital 💌</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fondo de agua -->
+    <div class="ocean">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+    </div>
+
+    <!-- Partículas flotantes -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Burbujas -->
+    <div class="bubbles" id="bubbles"></div>
+
+    <!-- Pétalos de rosa -->
+    <div class="petals" id="petals"></div>
+
+    <!-- Efectos de luz -->
+    <div class="light-rays"></div>
+    <div class="golden-particles" id="goldenParticles"></div>
+
+    <!-- Botella -->
+    <div class="bottle-container" id="bottleContainer">
+        <div class="bottle" id="bottle">
+            <div class="bottle-neck"></div>
+            <div class="bottle-body">
+                <div class="bottle-shine"></div>
+                <div class="bottle-label">
+                    <span>💌</span>
+                </div>
+            </div>
+            <div class="bottle-cork"></div>
+            
+            <!-- Papel dentro de la botella -->
+            <div class="paper-inside" id="paperInside">
+                <div class="paper-roll"></div>
+            </div>
+        </div>
+        
+        <!-- Reflejo en el agua -->
+        <div class="reflection"></div>
+    </div>
+
+    <!-- Mensaje desplegado -->
+    <div class="message-container" id="messageContainer">
+        <div class="paper-unfolded" id="paperUnfolded">
+            <div class="paper-texture"></div>
+            <div class="paper-content">
+                <h1 class="message-title" id="messageTitle"></h1>
+                <p class="message-text" id="messageText"></p>
+                <div class="hearts-decoration">
+                    <span class="heart">💕</span>
+                    <span class="heart">💖</span>
+                    <span class="heart">💗</span>
+                </div>
+            </div>
+            <div class="wax-seal">
+                <div class="seal-stamp">❤️</div>
+            </div>
+        </div>
+        <button class="close-btn" id="closeBtn">✕</button>
+    </div>
+
+    <!-- Instrucciones -->
+    <div class="instructions" id="instructions">
+        <p>🖱️ Haz clic en la botella</p>
+        <div class="click-indicator"></div>
+    </div>
+
+    <!-- Confetti al abrir -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>

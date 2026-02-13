@@ -1,0 +1,883 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+    height: 100vh;
+    background: linear-gradient(to bottom, #001a33 0%, #003d66 50%, #005c99 100%);
+    position: relative;
+}
+
+/* ===== OCÉANO Y OLAS ===== */
+.ocean {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(to bottom, rgba(0, 119, 190, 0.6), rgba(0, 68, 102, 0.8));
+    overflow: hidden;
+}
+
+.wave {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,60 Q300,0 600,60 T1200,60 L1200,120 L0,120 Z" fill="%23007acc" opacity="0.3"/></svg>');
+    background-size: 50% 100%;
+    animation: wave-animation 15s linear infinite;
+}
+
+.wave1 {
+    opacity: 0.4;
+    animation-duration: 12s;
+}
+
+.wave2 {
+    opacity: 0.3;
+    animation-duration: 18s;
+    animation-delay: -5s;
+}
+
+.wave3 {
+    opacity: 0.2;
+    animation-duration: 25s;
+    animation-delay: -8s;
+}
+
+@keyframes wave-animation {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ===== RAYOS DE LUZ ELEGANTES ===== */
+.light-rays {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 215, 0, 0.1) 0%,
+        transparent 50%
+    );
+    animation: light-pulse 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes light-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* ===== PARTÍCULAS DORADAS ===== */
+.golden-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.golden-particle {
+    position: absolute;
+    background: radial-gradient(circle, #ffd700, #ffed4e);
+    border-radius: 50%;
+    animation: golden-float 8s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    opacity: 0;
+}
+
+@keyframes golden-float {
+    0% {
+        opacity: 0;
+        transform: translateY(0) translateX(0) scale(0);
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) translateX(50px) scale(1);
+    }
+}
+
+/* ===== PÉTALOS DE ROSA ===== */
+.petals {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -20px;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.8;
+    animation: petal-fall 12s ease-in infinite;
+    box-shadow: 0 2px 8px rgba(255, 107, 157, 0.4);
+}
+
+.petal::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), transparent);
+    border-radius: 50% 0 50% 50%;
+}
+
+@keyframes petal-fall {
+    0% {
+        top: -20px;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        top: 110vh;
+        opacity: 0;
+        transform: translateX(100px) rotate(720deg);
+    }
+}
+
+/* ===== CORAZONES FLOTANTES ===== */
+.bubbles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    animation: bubble-rise 8s ease-in infinite;
+    font-size: 30px;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+}
+
+.bubble::before {
+    content: '❤️';
+    display: block;
+    animation: heart-pulse-float 2s ease-in-out infinite;
+}
+
+@keyframes bubble-rise {
+    0% {
+        bottom: -100px;
+        opacity: 0;
+        transform: translateX(0) scale(0.3) rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(100px) scale(1) rotate(360deg);
+    }
+}
+
+@keyframes heart-pulse-float {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ===== PARTÍCULAS ===== */
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: particle-float 10s infinite ease-in-out;
+}
+
+@keyframes particle-float {
+    0%, 100% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ===== BOTELLA ===== */
+.bottle-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    animation: bottle-float 4s ease-in-out infinite;
+}
+
+.bottle-container:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+@keyframes bottle-float {
+    0%, 100% {
+        transform: translate(-50%, -50%) translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateY(-20px) rotate(2deg);
+    }
+}
+
+.bottle {
+    position: relative;
+    width: 150px;
+    height: 300px;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+.bottle-neck {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 60px;
+    background: linear-gradient(to right, rgba(150, 220, 180, 0.4), rgba(200, 255, 230, 0.6), rgba(150, 220, 180, 0.4));
+    border-radius: 8px 8px 0 0;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.bottle-cork {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 20px;
+    background: linear-gradient(to bottom, #8B4513, #654321);
+    border-radius: 8px 8px 4px 4px;
+    box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.bottle-body {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 240px;
+    background: linear-gradient(135deg, 
+        rgba(150, 220, 180, 0.3) 0%,
+        rgba(200, 255, 230, 0.5) 30%,
+        rgba(150, 220, 180, 0.4) 50%,
+        rgba(100, 200, 150, 0.3) 100%);
+    border-radius: 60px;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+}
+
+.bottle-shine {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    width: 30px;
+    height: 150px;
+    background: linear-gradient(to bottom, 
+        rgba(255, 255, 255, 0.8), 
+        rgba(255, 255, 255, 0.2));
+    border-radius: 50%;
+    filter: blur(8px);
+    animation: shine-pulse 3s ease-in-out infinite;
+}
+
+@keyframes shine-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.bottle-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    animation: label-pulse 2s ease-in-out infinite;
+}
+
+@keyframes label-pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* Papel dentro de la botella */
+.paper-inside {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 80px;
+    z-index: 1;
+}
+
+.paper-roll {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #f4e4c1, #e8d4a8, #f4e4c1);
+    border-radius: 15px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+    animation: paper-roll-sway 3s ease-in-out infinite;
+}
+
+@keyframes paper-roll-sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* Reflejo */
+.reflection {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+    transform: scaleY(-0.5) translateY(20px);
+    filter: blur(8px);
+}
+
+/* ===== MENSAJE DESPLEGADO ===== */
+.message-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 1000;
+}
+
+.message-container.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.paper-unfolded {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    min-height: 400px;
+    background: linear-gradient(135deg, #fef9e7 0%, #f4e4c1 50%, #fef9e7 100%);
+    border-radius: 20px;
+    padding: 60px 40px 40px;
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.5),
+        inset 0 0 50px rgba(255, 255, 255, 0.5);
+    transform: scale(0.5) rotateX(90deg);
+    transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    animation: paper-unfold 1s ease-out forwards;
+}
+
+@keyframes paper-unfold {
+    0% {
+        transform: scale(0.5) rotateX(90deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotateX(0deg);
+        opacity: 1;
+    }
+}
+
+.paper-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(139, 69, 19, 0.03) 2px,
+            rgba(139, 69, 19, 0.03) 4px
+        );
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+.paper-content {
+    position: relative;
+    z-index: 1;
+}
+
+.message-title {
+    font-size: 2.8em;
+    color: #8B4513;
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    overflow: hidden;
+    border-right: 3px solid #8B4513;
+    white-space: nowrap;
+    margin: 0 auto 30px;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+    display: inline-block;
+    width: fit-content;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #8B4513; }
+}
+
+.message-text {
+    font-size: 1.3em;
+    color: #5d4037;
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fade-in-text 1s ease-out 2s forwards;
+}
+
+@keyframes fade-in-text {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hearts-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.heart {
+    font-size: 2em;
+    animation: heart-beat 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+.heart:nth-child(1) { animation-delay: 0s; }
+.heart:nth-child(2) { animation-delay: 0.3s; }
+.heart:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes heart-beat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.3);
+    }
+    50% {
+        transform: scale(1);
+    }
+}
+
+/* Sello de cera */
+.wax-seal {
+    position: absolute;
+    bottom: -30px;
+    right: 30px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #dc143c, #8b0000);
+    border-radius: 50%;
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.5),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: seal-rotate 3s ease-in-out infinite;
+}
+
+@keyframes seal-rotate {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.seal-stamp {
+    font-size: 35px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Botón cerrar */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* ===== INSTRUCCIONES ===== */
+.instructions {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+    font-size: 1.2em;
+    animation: instructions-fade 2s ease-in-out infinite;
+}
+
+@keyframes instructions-fade {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.click-indicator {
+    width: 60px;
+    height: 60px;
+    border: 3px solid white;
+    border-radius: 50%;
+    margin: 10px auto;
+    animation: click-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes click-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.5;
+    }
+}
+
+/* ===== CONFETTI CANVAS ===== */
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* ===== ANIMACIONES DE APERTURA ===== */
+.bottle-container.opening {
+    animation: bottle-shake 0.5s ease-in-out, bottle-fade 1s ease-out 0.5s forwards;
+}
+
+@keyframes bottle-shake {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+    25% { transform: translate(-50%, -50%) rotate(-15deg); }
+    75% { transform: translate(-50%, -50%) rotate(15deg); }
+}
+
+@keyframes bottle-fade {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablets */
+@media screen and (max-width: 1024px) {
+    .bottle {
+        width: 120px;
+        height: 240px;
+    }
+
+    .bottle-body {
+        width: 100px;
+        height: 190px;
+    }
+
+    .instructions {
+        font-size: 1.1em;
+        bottom: 80px;
+    }
+}
+
+/* Móviles */
+@media screen and (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .ocean {
+        height: 200px;
+    }
+
+    .bottle {
+        width: 100px;
+        height: 200px;
+    }
+
+    .bottle-neck {
+        width: 35px;
+        height: 50px;
+    }
+
+    .bottle-cork {
+        width: 38px;
+        height: 18px;
+    }
+
+    .bottle-body {
+        top: 50px;
+        width: 85px;
+        height: 150px;
+        border-radius: 45px;
+    }
+
+    .bottle-label {
+        font-size: 30px;
+    }
+
+    .paper-inside {
+        width: 25px;
+        height: 60px;
+    }
+
+    .paper-unfolded {
+        width: 95%;
+        max-width: 90vw;
+        padding: 40px 25px 30px;
+        min-height: 300px;
+    }
+
+    .message-title {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+
+    .message-text {
+        font-size: 1.1em;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .hearts-decoration {
+        gap: 15px;
+    }
+
+    .heart {
+        font-size: 1.5em;
+    }
+
+    .wax-seal {
+        width: 60px;
+        height: 60px;
+        bottom: -20px;
+        right: 20px;
+    }
+
+    .seal-stamp {
+        font-size: 28px;
+    }
+
+    .close-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        top: 15px;
+        right: 15px;
+    }
+
+    .instructions {
+        font-size: 1em;
+        bottom: 60px;
+    }
+
+    .click-indicator {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Móviles pequeños */
+@media screen and (max-width: 480px) {
+    .bottle {
+        width: 80px;
+        height: 160px;
+    }
+
+    .bottle-neck {
+        width: 30px;
+        height: 40px;
+    }
+
+    .bottle-cork {
+        width: 33px;
+        height: 15px;
+        top: -12px;
+    }
+
+    .bottle-body {
+        top: 40px;
+        width: 70px;
+        height: 120px;
+        border-radius: 35px;
+    }
+
+    .bottle-label {
+        font-size: 25px;
+    }
+
+    .paper-inside {
+        width: 20px;
+        height: 50px;
+    }
+
+    .paper-unfolded {
+        padding: 35px 20px 25px;
+        min-height: auto;
+    }
+
+    .message-title {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+    }
+
+    .message-text {
+        font-size: 1em;
+        line-height: 1.5;
+    }
+
+    .hearts-decoration {
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .heart {
+        font-size: 1.3em;
+    }
+
+    .wax-seal {
+        width: 50px;
+        height: 50px;
+        bottom: -15px;
+        right: 15px;
+    }
+
+    .seal-stamp {
+        font-size: 24px;
+    }
+
+    .close-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        top: 10px;
+        right: 10px;
+    }
+
+    .instructions {
+        font-size: 0.9em;
+        bottom: 50px;
+    }
+
+    .click-indicator {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Orientación horizontal en móviles */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .bottle-container {
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .ocean {
+        height: 150px;
+    }
+
+    .instructions {
+        bottom: 30px;
+        font-size: 0.9em;
+    }
+
+    .paper-unfolded {
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 30px 20px;
+    }
+
+    .message-title {
+        font-size: 1.4em;
+    }
+
+    .message-text {
+        font-size: 0.95em;
+    }
+}
